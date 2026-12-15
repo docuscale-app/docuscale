@@ -1,0 +1,1321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DocuScale for Confluence (v4.23) — Interactive Product Preview</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --bg-subtle: #f7f8f9;
+        --text: #172b4d;
+        --muted: #5e6c84;
+        --border: #dcdfe4;
+        --brand: #0c66e4;
+        --navy: #0f2a4a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        background: #f4f5f7;
+        color: var(--text);
+        line-height: 1.55;
+      }
+
+      /* Top Demo Navigation */
+      .demo-topbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: #0f2a4a;
+        color: #ffffff;
+        padding: 10px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        box-shadow: 0 2px 10px rgba(9, 30, 66, 0.22);
+      }
+
+      .demo-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .demo-logo {
+        width: 30px;
+        height: 30px;
+        border-radius: 7px;
+        background: #0c66e4;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 13px;
+        color: #fff;
+      }
+
+      .demo-pill {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: rgba(87, 217, 163, 0.18);
+        color: #79f2c0;
+        border: 1px solid rgba(121, 242, 192, 0.35);
+        margin-left: 6px;
+      }
+
+      .demo-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .demo-tab {
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(255, 255, 255, 0.08);
+        color: #ffffff;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.15s ease;
+      }
+
+      .demo-tab:hover {
+        background: rgba(255, 255, 255, 0.18);
+      }
+
+      .demo-tab.active {
+        background: #ffffff;
+        color: #0f2a4a;
+        border-color: #ffffff;
+      }
+
+      /* Guided Tour Strip */
+      .tour-strip {
+        max-width: 1060px;
+        margin: 16px auto 0;
+        padding: 11px 16px;
+        border-radius: 8px;
+        background: #e9f2ff;
+        border: 1px solid #cce0ff;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 12.5px;
+      }
+
+      .tour-steps {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .tour-step {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 600;
+        color: #09326c;
+      }
+
+      .tour-num {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #0c66e4;
+        color: #ffffff;
+        font-size: 11px;
+        display: grid;
+        place-items: center;
+      }
+
+      /* Confluence Page Frame */
+      .confluence-page {
+        max-width: 1060px;
+        margin: 14px auto 40px;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 26px 36px 40px;
+        box-shadow: 0 2px 8px rgba(9, 30, 66, 0.05);
+      }
+
+      .page-top-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+
+      .conf-breadcrumb {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .mode-switch {
+        display: inline-flex;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+
+      .mode-switch button {
+        border: none;
+        background: var(--bg-subtle);
+        color: var(--muted);
+        padding: 5px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .mode-switch button.active {
+        background: var(--brand);
+        color: #ffffff;
+      }
+
+      .conf-title {
+        margin: 0 0 10px;
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .conf-byline {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        padding-bottom: 16px;
+        margin-bottom: 22px;
+        border-bottom: 1px solid var(--border);
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      .byline-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 6px;
+        border: 1.5px solid #0c66e4;
+        background: #e9f2ff;
+        color: #0c66e4;
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .byline-btn:hover {
+        background: #cce0ff;
+      }
+
+      /* Docked Zero-Jitter Style Bar */
+      .style-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        min-height: 40px;
+        padding: 7px 12px;
+        margin-bottom: 16px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg-subtle);
+        font-size: 12px;
+      }
+
+      .is-published .edit-only {
+        display: none !important;
+      }
+
+      .sb-select,
+      .sb-num {
+        padding: 3px 7px;
+        border-radius: 5px;
+        border: 1px solid var(--border);
+        background: #ffffff;
+        color: var(--text);
+        font-size: 12px;
+      }
+
+      .sb-num {
+        width: 46px;
+        text-align: center;
+        font-weight: 700;
+      }
+
+      .sb-btn {
+        padding: 4px 9px;
+        border-radius: 5px;
+        border: 1px solid var(--border);
+        background: #ffffff;
+        color: var(--text);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .sb-btn.active {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: #ffffff;
+      }
+
+      .sb-dot {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 1.5px solid var(--border);
+        cursor: pointer;
+        padding: 0;
+      }
+
+      .editable {
+        border-radius: 4px;
+        outline: none;
+        transition: background-color 0.16s ease, box-shadow 0.16s ease;
+      }
+
+      body:not(.is-published) .editable {
+        cursor: text;
+      }
+
+      body:not(.is-published) .editable:hover {
+        background-color: rgba(12, 102, 228, 0.04);
+      }
+
+      body:not(.is-published) .editable.selected,
+      body:not(.is-published) .editable:focus {
+        box-shadow: inset 0 0 0 1.5px rgba(12, 102, 228, 0.55);
+      }
+
+      /* Executive Report Card */
+      .exec-card {
+        border: 1px solid #d0d7e2;
+        border-radius: 8px;
+        overflow: hidden;
+        margin-bottom: 24px;
+      }
+
+      .exec-banner {
+        background: #0f2a4a;
+        color: #ffffff;
+        padding: 18px 22px;
+      }
+
+      .exec-eyebrow {
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        color: #9dc3e6;
+        margin-bottom: 4px;
+      }
+
+      .exec-title {
+        font-family: Georgia, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .exec-sub {
+        font-size: 13px;
+        color: #cfdbe8;
+      }
+
+      .exec-kpis {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        background: #f4f6f9;
+        border-bottom: 1px solid #d0d7e2;
+      }
+
+      .exec-kpi {
+        padding: 14px 18px;
+        border-right: 1px solid #d0d7e2;
+      }
+
+      .exec-kpi:last-child {
+        border-right: none;
+      }
+
+      .exec-kpi-val {
+        font-family: Georgia, serif;
+        font-size: 22px;
+        font-weight: 700;
+        color: #0f2a4a;
+      }
+
+      .exec-kpi-lbl {
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: #5e6c84;
+        margin-top: 2px;
+      }
+
+      .exec-body {
+        padding: 16px 22px;
+        font-size: 14px;
+      }
+
+      /* Styled Section */
+      .ds-section-box {
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--brand);
+        border-radius: 8px;
+        background: #f9fbfe;
+        padding: 16px 20px;
+        margin-bottom: 24px;
+      }
+
+      .sec-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .sec-row > :first-child {
+        flex: 1;
+      }
+
+      .del-btn {
+        border: none;
+        background: transparent;
+        color: #626f86;
+        cursor: pointer;
+        font-size: 15px;
+        padding: 2px 5px;
+        border-radius: 4px;
+        opacity: 0.55;
+      }
+
+      .del-btn:hover {
+        opacity: 1;
+        background: rgba(201, 55, 44, 0.12);
+        color: #c9372c;
+      }
+
+      /* Compact Table */
+      .ds-table-wrap {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 16px 18px;
+        margin-bottom: 20px;
+      }
+
+      .ds-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12.5px;
+        line-height: 1.35;
+      }
+
+      .ds-table th,
+      .ds-table td {
+        border: 1px solid var(--border);
+        padding: 6px 10px;
+        text-align: left;
+      }
+
+      .ds-table th {
+        background: #f1f5fb;
+        font-weight: 700;
+      }
+
+      .ds-table tbody tr:nth-child(even) td {
+        background: #fafbfc;
+      }
+
+      .inline-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      /* Full-Page Reader Modal */
+      .reader-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(9, 30, 66, 0.58);
+        z-index: 100;
+        display: none;
+        padding: 20px;
+        overflow-y: auto;
+      }
+
+      .reader-overlay.open {
+        display: block;
+      }
+
+      .reader-modal {
+        max-width: 1000px;
+        margin: 0 auto;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #ffffff;
+        box-shadow: 0 16px 48px rgba(9, 30, 66, 0.35);
+      }
+
+      .reader-toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: #ffffff;
+        border-bottom: 1px solid var(--border);
+        padding: 10px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .reader-canvas {
+        padding: 28px 36px 42px;
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .reader-canvas.exec-mode h2 {
+        font-family: Georgia, serif;
+        color: #0f2a4a;
+        border-bottom: 1px solid #d0d7e2;
+        padding-bottom: 5px;
+      }
+
+      .reader-canvas.exec-mode table th {
+        background: #0f2a4a !important;
+        color: #ffffff !important;
+      }
+
+      /* Guaranteed High Contrast Legibility */
+      .reader-canvas.hc-mode,
+      .reader-canvas.hc-mode .exec-card,
+      .reader-canvas.hc-mode .exec-body,
+      .reader-canvas.hc-mode .exec-kpis,
+      .reader-canvas.hc-mode .exec-kpi,
+      .reader-canvas.hc-mode .ds-section-box,
+      .reader-canvas.hc-mode .ds-table-wrap,
+      .reader-canvas.hc-mode table,
+      .reader-canvas.hc-mode td {
+        background: #000000 !important;
+        color: #ffffff !important;
+        border-color: #ffffff !important;
+      }
+
+      .reader-canvas.hc-mode .exec-banner,
+      .reader-canvas.hc-mode th {
+        background: #1a1a1a !important;
+        color: #ffffff !important;
+        border-color: #ffffff !important;
+      }
+
+      .reader-canvas.hc-mode * {
+        color: #ffffff !important;
+      }
+
+      /* Unify All Styles */
+      .reader-canvas.unified-mode,
+      .reader-canvas.unified-mode * {
+        font-family: inherit !important;
+        letter-spacing: inherit !important;
+        word-spacing: inherit !important;
+        font-style: normal !important;
+        text-decoration: none !important;
+      }
+
+      .reader-canvas.unified-mode p,
+      .reader-canvas.unified-mode li,
+      .reader-canvas.unified-mode td,
+      .reader-canvas.unified-mode td *,
+      .reader-canvas.unified-mode .exec-body div,
+      .reader-canvas.unified-mode .sec-row div {
+        font-size: inherit !important;
+        font-weight: 400 !important;
+        color: inherit !important;
+      }
+
+      .reader-canvas.unified-mode h1,
+      .reader-canvas.unified-mode h2,
+      .reader-canvas.unified-mode h3,
+      .reader-canvas.unified-mode th,
+      .reader-canvas.unified-mode th *,
+      .reader-canvas.unified-mode .exec-title,
+      .reader-canvas.unified-mode .exec-kpi-val {
+        font-weight: 700 !important;
+      }
+
+      .tint-dot {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 2px solid var(--border);
+        cursor: pointer;
+        padding: 0;
+      }
+
+      .tint-dot.active {
+        border-color: var(--brand);
+        transform: scale(1.15);
+      }
+
+      /* Admin Panel */
+      .view-panel {
+        display: none;
+      }
+
+      .view-panel.active {
+        display: block;
+      }
+
+      .admin-grid {
+        display: grid;
+        grid-template-columns: 360px 1fr;
+        gap: 20px;
+      }
+
+      @media (max-width: 820px) {
+        .admin-grid,
+        .exec-kpis {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 14px;
+      }
+
+      .card h3 {
+        margin: 0 0 10px;
+        font-size: 14px;
+      }
+
+      /* Clean URL-free PDF Print */
+      @page {
+        margin: 0;
+      }
+
+      @media print {
+        .demo-topbar,
+        .tour-strip,
+        .confluence-page,
+        .reader-toolbar {
+          display: none !important;
+        }
+        .reader-overlay {
+          position: static;
+          background: transparent;
+          padding: 0;
+          display: block !important;
+        }
+        .reader-modal {
+          box-shadow: none;
+          max-width: none;
+        }
+        .reader-canvas {
+          padding: 14mm !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Demo Bar -->
+    <div class="demo-topbar">
+      <div class="demo-brand">
+        <div class="demo-logo">DS</div>
+        <div>
+          <strong>DocuScale for Confluence</strong>
+          <span class="demo-pill">v4.24 • Runs on Atlassian</span>
+        </div>
+      </div>
+      <div class="demo-nav">
+        <button class="demo-tab active" onclick="switchView('page', this)">
+          1. Confluence Page &amp; Macros
+        </button>
+        <button class="demo-tab" onclick="openReader()">
+          2. Full-Page Reader &amp; PDF
+        </button>
+        <button class="demo-tab" onclick="switchView('admin', this)">
+          3. Global &amp; Space Admin Styles
+        </button>
+      </div>
+    </div>
+
+    <!-- Guided Tour Strip -->
+    <div class="tour-strip">
+      <div class="tour-steps">
+        <span class="tour-step"><span class="tour-num">1</span> Toggle <strong>Edit / Published</strong> mode or click any text &amp; table cell to style it</span>
+        <span class="tour-step"><span class="tour-num">2</span> Open <strong>DocuScale Reader</strong> for Friendly, Focus, High Contrast, Executive Report, Unify All Styles &amp; clean PDF</span>
+        <span class="tour-step"><span class="tour-num">3</span> Explore <strong>Admin Styles</strong> for Global &amp; Space theme presets</span>
+      </div>
+    </div>
+
+    <!-- VIEW 1: CONFLUENCE PAGE -->
+    <div id="view-page" class="view-panel active">
+      <div class="confluence-page">
+        <div class="page-top-bar">
+          <div class="conf-breadcrumb">Spaces / Product &amp; Engineering / Q4 Reports</div>
+          <div class="mode-switch">
+            <button id="btnEditMode" class="active" onclick="setPageMode('edit')">Edit Mode</button>
+            <button id="btnPubMode" onclick="setPageMode('published')">Published View</button>
+          </div>
+        </div>
+
+        <h1 class="conf-title">Q4 Platform Performance &amp; Accessibility Report</h1>
+
+        <div class="conf-byline">
+          <span>Created by <strong>Kerry Davies</strong> • Updated today</span>
+          <button class="byline-btn" onclick="openReader()">
+            📖 DocuScale Reader (Full-Page Mode &amp; PDF)
+          </button>
+          <div class="edit-only" style="margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span style="font-size:11.5px;font-weight:700;color:#0f2a4a;">Template:</span>
+            <select id="demoTemplatePicker" class="sb-select" onchange="applyDemoFullTemplate(this.value)" style="font-weight:600;padding:4px 8px;">
+              <option value="exec">Executive Performance Report</option>
+              <option value="meeting">Meeting Notes (Full Page + Table)</option>
+              <option value="prd">Product Requirements — PRD</option>
+              <option value="postmortem">Incident Postmortem — RCA</option>
+              <option value="blank">Start Blank (Style Yourself)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Steady Docked Typography Style Bar (Edit Mode Only) -->
+        <div class="style-bar edit-only" id="styleBar">
+          <strong id="sbLabel" style="color: #0c66e4;">Click any text or table cell below to style it</strong>
+          <select id="sbFont" class="sb-select" onchange="applyStyle('fontFamily', this.value)" disabled>
+            <option value="">Theme Font</option>
+            <option value='-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'>Modern Sans</option>
+            <option value='"Verdana", "Tahoma", sans-serif'>Friendly Sans (Wide)</option>
+            <option value='Georgia, "Times New Roman", serif'>Editorial Serif</option>
+            <option value='"SFMono-Regular", Menlo, monospace'>Technical Mono</option>
+          </select>
+          <button class="sb-btn" onclick="stepSelectedSize(-2)">−</button>
+          <input id="sbSize" class="sb-num" type="number" min="9" max="64" value="14" onchange="applyStyle('fontSize', this.value + 'px')" disabled />
+          <span style="font-size: 11px; color: #5e6c84;">px</span>
+          <button class="sb-btn" onclick="stepSelectedSize(2)">+</button>
+          <button id="sbBold" class="sb-btn" style="font-weight:700" onclick="toggleStyle('fontWeight','700','400')">B</button>
+          <button id="sbItalic" class="sb-btn" style="font-style:italic" onclick="toggleStyle('fontStyle','italic','normal')">I</button>
+          <button id="sbUnder" class="sb-btn" style="text-decoration:underline" onclick="toggleStyle('textDecoration','underline','none')">U</button>
+          <span style="width:1px;height:18px;background:#dcdfe4;margin:0 1px;"></span>
+          <button id="sbAlignL" class="sb-btn" title="Align Left" onclick="setAlign('left')">≡L</button>
+          <button id="sbAlignC" class="sb-btn" title="Align Center" onclick="setAlign('center')">≡C</button>
+          <button id="sbAlignR" class="sb-btn" title="Align Right" onclick="setAlign('right')">≡R</button>
+          <span style="width:1px;height:18px;background:#dcdfe4;margin:0 1px;"></span>
+          <button class="sb-dot" style="background:#172B4D" onclick="applyStyle('color','#172B4D')"></button>
+          <button class="sb-dot" style="background:#0C66E4" onclick="applyStyle('color','#0C66E4')"></button>
+          <button class="sb-dot" style="background:#5E4DB2" onclick="applyStyle('color','#5E4DB2')"></button>
+          <button class="sb-dot" style="background:#1F845A" onclick="applyStyle('color','#1F845A')"></button>
+          <button class="sb-dot" style="background:#C9372C" onclick="applyStyle('color','#C9372C')"></button>
+          <input type="color" id="sbColor" value="#172B4D" onchange="applyStyle('color', this.value)" style="width:24px;height:22px;padding:0;border:1px solid #dcdfe4;border-radius:4px;cursor:pointer" />
+          <button class="sb-btn" title="Reset element style" onclick="resetSelectedStyle()">↺</button>
+        </div>
+
+        <!-- 1. DocuScale Styled Block: Executive Report -->
+        <div class="exec-card">
+          <div class="exec-banner">
+            <div class="exec-eyebrow">EXECUTIVE REPORT</div>
+            <div class="exec-title editable" contenteditable="true" data-label="Report Title" onclick="selectEl(this)">
+              Q4 Executive Performance Summary
+            </div>
+            <div class="exec-sub editable" contenteditable="true" data-label="Report Subtitle" onclick="selectEl(this)">
+              Leadership Summary • Prepared for Board Review
+            </div>
+          </div>
+          <div class="exec-kpis">
+            <div class="exec-kpi">
+              <div class="exec-kpi-val editable" contenteditable="true" data-label="KPI 1 Value" onclick="selectEl(this)">99.98%</div>
+              <div class="exec-kpi-lbl editable" contenteditable="true" data-label="KPI 1 Label" onclick="selectEl(this)">PLATFORM UPTIME</div>
+            </div>
+            <div class="exec-kpi">
+              <div class="exec-kpi-val editable" contenteditable="true" data-label="KPI 2 Value" onclick="selectEl(this)">+24%</div>
+              <div class="exec-kpi-lbl editable" contenteditable="true" data-label="KPI 2 Label" onclick="selectEl(this)">READER ENGAGEMENT</div>
+            </div>
+            <div class="exec-kpi">
+              <div class="exec-kpi-val editable" contenteditable="true" data-label="KPI 3 Value" onclick="selectEl(this)">On Track</div>
+              <div class="exec-kpi-lbl editable" contenteditable="true" data-label="KPI 3 Label" onclick="selectEl(this)">Q1 LAUNCH STATUS</div>
+            </div>
+          </div>
+          <div class="exec-body">
+            <div style="font-size:10.5px;font-weight:800;letter-spacing:0.1em;color:#1f4e79;margin-bottom:6px;">EXECUTIVE SUMMARY</div>
+            <div class="editable" contenteditable="true" data-label="Executive Summary" onclick="selectEl(this)">
+              DocuScale brings design-token typography, compact tables, inline editing, and 1-click Full-Page Reader Mode with Friendly, Focus, High Contrast, Executive Report, Unify All Styles, Read Aloud, and clean URL-free PDF export directly to Confluence Cloud.
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. DocuScale Styled Section (Add/Edit/Delete Blocks) -->
+        <div class="ds-section-box" id="demoSection">
+          <div id="sectionBlocks">
+            <div class="sec-row">
+              <div class="editable" contenteditable="true" data-label="Section Heading" onclick="selectEl(this)" style="font-size:19px;font-weight:700;color:#0c66e4;">
+                Key Initiatives &amp; Highlights
+              </div>
+              <button class="del-btn edit-only" title="Delete block" onclick="this.parentElement.remove()">×</button>
+            </div>
+            <div class="sec-row">
+              <div class="editable" contenteditable="true" data-label="Section Paragraph" onclick="selectEl(this)">
+                Every block inside a DocuScale Styled Section inherits your Global or Space theme automatically, supports click-to-style typography, and can be added or removed in one click.
+              </div>
+              <button class="del-btn edit-only" title="Delete block" onclick="this.parentElement.remove()">×</button>
+            </div>
+            <div class="sec-row">
+              <div style="flex:1;">
+                <ul class="editable" data-label="Section Bullet List" onclick="selectEl(this)" style="margin:0;padding-left:22px;list-style-type:disc;">
+                  <li><span contenteditable="true">100% Runs on Atlassian — zero external servers or databases</span> <button class="del-btn edit-only" style="margin-left:6px;padding:0 5px;" onclick="this.parentElement.remove()">×</button></li>
+                  <li><span contenteditable="true">Personal reader settings saved privately per Confluence user</span> <button class="del-btn edit-only" style="margin-left:6px;padding:0 5px;" onclick="this.parentElement.remove()">×</button></li>
+                  <li><span contenteditable="true">URL-free PDF export preserving your exact chosen layout</span> <button class="del-btn edit-only" style="margin-left:6px;padding:0 5px;" onclick="this.parentElement.remove()">×</button></li>
+                </ul>
+                <button class="sb-btn edit-only" style="margin-top:6px;font-size:11px;padding:2px 8px;" onclick="addListItem(this.previousElementSibling)">+ Add item</button>
+              </div>
+              <button class="del-btn edit-only" title="Delete block" onclick="this.parentElement.remove()">×</button>
+            </div>
+          </div>
+          <div class="inline-actions edit-only">
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button class="sb-btn" onclick="addSectionItem('heading')">+ Heading</button>
+              <button class="sb-btn" onclick="addSectionItem('paragraph')">+ Paragraph</button>
+              <button class="sb-btn" onclick="addSectionItem('bullets')">+ Bullet List</button>
+              <button class="sb-btn" onclick="addSectionItem('numbered')">+ Numbered List</button>
+            </div>
+            <span style="font-size:11.5px;color:#5e6c84;">Click text to edit &amp; align • × to remove</span>
+          </div>
+        </div>
+
+        <!-- 3. DocuScale Table Styler -->
+        <div class="ds-table-wrap">
+          <div class="editable" contenteditable="true" data-label="Table Title" onclick="selectEl(this)" style="font-weight:700;font-size:16px;color:#0c66e4;margin-bottom:10px;">
+            Compact Service Readiness Matrix
+          </div>
+          <table class="ds-table" id="demoTable">
+            <thead>
+              <tr>
+                <th><div class="editable" contenteditable="true" data-label="Header: Service" onclick="selectEl(this)">Service</div></th>
+                <th><div class="editable" contenteditable="true" data-label="Header: Owner" onclick="selectEl(this)">Owner</div></th>
+                <th><div class="editable" contenteditable="true" data-label="Header: P99 Latency" onclick="selectEl(this)">P99 Latency</div></th>
+                <th><div class="editable" contenteditable="true" data-label="Header: Status" onclick="selectEl(this)">Status</div></th>
+                <th class="edit-only" style="width:28px;"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="editable" contenteditable="true" data-label="Cell (1,1)" onclick="selectEl(this)">Identity Gateway</div></td>
+                <td><div class="editable" contenteditable="true" data-label="Cell (1,2)" onclick="selectEl(this)">Platform Core</div></td>
+                <td><div class="editable" contenteditable="true" data-label="Cell (1,3)" onclick="selectEl(this)">42 ms</div></td>
+                <td><div class="editable" contenteditable="true" data-label="Cell (1,4)" onclick="selectEl(this)" style="color:#1f845a;font-weight:700;">Healthy</div></td>
+                <td class="edit-only" style="text-align:center;"><button class="del-btn" onclick="this.closest('tr').remove()">×</button></td>
+              </tr>
+              <tr>
+                <td><div class="editable" contenteditable="true" data-label="Cell (2,1)" onclick="selectEl(this)">Search Indexer</div></td>
+                <td><div class="editable" contenteditable="true" data-label="Cell (2,2)" onclick="selectEl(this)">Discovery</div></td>
+                <td><div class="editable" contenteditable="true" data-label="Cell (2,3)" onclick="selectEl(this)">118 ms</div></td>
+                <td><div class="editable" contenteditable="true" data-label="Cell (2,4)" onclick="selectEl(this)" style="color:#1f845a;font-weight:700;">Healthy</div></td>
+                <td class="edit-only" style="text-align:center;"><button class="del-btn" onclick="this.closest('tr').remove()">×</button></td>
+              </tr>
+              <tr>
+                <td><div class="editable" contenteditable="true" data-label="Cell (3,1)" onclick="selectEl(this)">PDF Export Worker</div></td>
+                <td><div class="editable" contenteditable="true" data-label="Cell (3,2)" onclick="selectEl(this)">Docs Infra</div></td>
+                <td><div class="editable" contenteditable="true" data-label="Cell (3,3)" onclick="selectEl(this)">210 ms</div></td>
+                <td><div class="editable" contenteditable="true" data-label="Cell (3,4)" onclick="selectEl(this)" style="color:#0c66e4;font-weight:700;">Scaling</div></td>
+                <td class="edit-only" style="text-align:center;"><button class="del-btn" onclick="this.closest('tr').remove()">×</button></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="inline-actions edit-only">
+            <div style="display:flex;gap:6px;">
+              <button class="sb-btn" onclick="addDemoRow()">+ Row</button>
+              <button class="sb-btn" onclick="addDemoCol()">+ Column</button>
+            </div>
+            <span style="font-size:11.5px;color:#5e6c84;">Auto-saved to Forge Storage</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: ADMIN STYLES -->
+    <div id="view-admin" class="view-panel">
+      <div class="confluence-page">
+        <h2 style="margin-top:0;">DocuScale Global &amp; Space Style Builder</h2>
+        <p style="color:var(--muted);margin-top:-6px;margin-bottom:18px;">
+          Confluence Admins configure site-wide typography once; Space Admins inherit Global defaults or enable per-space overrides.
+        </p>
+        <div class="admin-grid">
+          <div>
+            <div class="card">
+              <h3>1. Pick a Starter Theme</h3>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button class="sb-btn active" onclick="applyAdminPreset('corporate', this)">Clean Corporate</button>
+                <button class="sb-btn" onclick="applyAdminPreset('technical', this)">Compact Technical</button>
+                <button class="sb-btn" onclick="applyAdminPreset('editorial', this)">Editorial Longform</button>
+                <button class="sb-btn" onclick="applyAdminPreset('executive', this)">Executive Report</button>
+              </div>
+            </div>
+            <div class="card">
+              <h3>2. Live Typography Controls</h3>
+              <label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">
+                Body Size: <span id="admBodyVal">14px</span>
+              </label>
+              <input type="range" min="11" max="18" step="0.5" value="14" style="width:100%;margin-bottom:10px;" oninput="updateAdminPreview('body', this.value)" />
+              <label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">
+                Line Height: <span id="admLhVal">1.55</span>
+              </label>
+              <input type="range" min="1.2" max="1.95" step="0.05" value="1.55" style="width:100%;margin-bottom:10px;" oninput="updateAdminPreview('lh', this.value)" />
+              <label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">
+                Brand Accent Color
+              </label>
+              <input type="color" value="#0C66E4" oninput="updateAdminPreview('accent', this.value)" />
+            </div>
+          </div>
+          <div class="card" id="adminPreview" style="padding:22px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <strong style="font-size:12px;text-transform:uppercase;color:#5e6c84;">Live Split-Screen Preview</strong>
+              <button class="sb-btn" onclick="toggleAdminDark()">Toggle Light / Dark</button>
+            </div>
+            <h1 id="admH1" style="margin:0 0 8px;font-size:26px;">Architecture &amp; Reliability Brief</h1>
+            <p id="admP" style="margin:0 0 14px;">
+              Design-token typography keeps Confluence documentation clean, readable, and consistent across every team space.
+            </p>
+            <div id="admCallout" style="padding:12px 14px;border-radius:8px;background:#f1f5fb;border-left:4px solid #0c66e4;">
+              <strong style="display:block;margin-bottom:4px;">100% Runs on Atlassian</strong>
+              Zero external servers or third-party data egress—everything lives securely in Atlassian Forge Storage.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 2: FULL-PAGE READER & PDF MODAL -->
+    <div id="readerOverlay" class="reader-overlay" onclick="if(event.target===this) closeReader()">
+      <div class="reader-modal">
+        <div class="reader-toolbar">
+          <button class="sb-btn active" id="rm-default" onclick="setReaderMode('default')">Default</button>
+          <button class="sb-btn" id="rm-executive" onclick="setReaderMode('executive')">Executive Report</button>
+          <button class="sb-btn" id="rm-friendly" onclick="setReaderMode('friendly')">Friendly</button>
+          <button class="sb-btn" id="rm-focus" onclick="setReaderMode('focus')">Focus</button>
+          <button class="sb-btn" id="rm-contrast" onclick="setReaderMode('contrast')">High Contrast</button>
+
+          <span style="width:1px;height:18px;background:#dcdfe4;margin:0 2px;"></span>
+
+          <button class="sb-btn" onclick="stepReaderScale(-0.12)">A−</button>
+          <strong id="readerPct" style="min-width:38px;text-align:center;font-size:12px;">100%</strong>
+          <button class="sb-btn" onclick="stepReaderScale(0.12)">A+</button>
+
+          <span style="width:1px;height:18px;background:#dcdfe4;margin:0 2px;"></span>
+
+          <button class="tint-dot active" style="background:#ffffff" title="Default" onclick="setReaderTint('#ffffff','#172b4d',false,this)"></button>
+          <button class="tint-dot" style="background:#fdf6e3" title="Warm Cream" onclick="setReaderTint('#fdf6e3','#2b261e',false,this)"></button>
+          <button class="tint-dot" style="background:#edf5fc" title="Soft Blue" onclick="setReaderTint('#edf5fc','#16283d',false,this)"></button>
+          <button class="tint-dot" style="background:#effaf3" title="Soft Mint" onclick="setReaderTint('#effaf3','#162c20',false,this)"></button>
+          <button class="tint-dot" style="background:#111111" title="High Contrast" onclick="setReaderTint('#000000','#ffffff',true,this)"></button>
+
+          <div style="margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;">
+            <button class="sb-btn" id="unifyBtn" onclick="toggleUnify()">Unify All Styles</button>
+            <button class="sb-btn" id="listenBtn" onclick="toggleListen()">🔊 Listen</button>
+            <button class="sb-btn" onclick="window.print()">Save as PDF</button>
+            <button class="sb-btn active" onclick="closeReader()">Close</button>
+          </div>
+        </div>
+
+        <div id="readerCanvas" class="reader-canvas">
+          <div id="readerExecHeader" style="display:none;border-top:5px solid #0f2a4a;border-bottom:1.5px solid #d0d7e2;padding:16px 0;margin-bottom:20px;">
+            <div style="font-size:11px;font-weight:800;letter-spacing:0.14em;color:#1f4e79;margin-bottom:6px;">EXECUTIVE REPORT</div>
+            <h1 style="font-family:Georgia,serif;margin:0 0 6px;color:#0f2a4a;">Q4 Platform Performance &amp; Accessibility Report</h1>
+            <div style="font-size:12px;color:#5e6c84;">Prepared for Leadership Review • Confidential</div>
+          </div>
+          <div id="readerContent"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let selectedEl = null;
+      let readerScale = 1;
+      let isDarkAdmin = false;
+
+      function switchView(name, btn) {
+        document.querySelectorAll('.view-panel').forEach((p) => p.classList.remove('active'));
+        document.getElementById('view-' + name).classList.add('active');
+        document.querySelectorAll('.demo-tab').forEach((t) => t.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+      }
+
+      function applyDemoFullTemplate(key) {
+        const banner = document.querySelector('.exec-banner');
+        const eyebrow = document.querySelector('.exec-eyebrow');
+        const title = document.querySelector('[data-label="Report Title"]');
+        const sub = document.querySelector('[data-label="Report Subtitle"]');
+        const k1v = document.querySelector('[data-label="KPI 1 Value"]');
+        const k1l = document.querySelector('[data-label="KPI 1 Label"]');
+        const k2v = document.querySelector('[data-label="KPI 2 Value"]');
+        const k2l = document.querySelector('[data-label="KPI 2 Label"]');
+        const k3v = document.querySelector('[data-label="KPI 3 Value"]');
+        const k3l = document.querySelector('[data-label="KPI 3 Label"]');
+        const body = document.querySelector('[data-label="Executive Summary"]');
+        const presets = {
+          exec: {
+            bg: 'linear-gradient(135deg, #0f2a4a 0%, #1d4e89 100%)',
+            eyebrow: 'EXECUTIVE REPORT',
+            title: 'Q4 Executive Performance Summary',
+            sub: 'Leadership Summary • Prepared for Board Review',
+            k: [['99.98%', 'PLATFORM UPTIME'], ['+24%', 'READER ENGAGEMENT'], ['On Track', 'Q1 LAUNCH STATUS']],
+            body: 'DocuScale brings design-token typography, compact tables, inline editing, and 1-click Full-Page Reader Mode with Friendly, Focus, High Contrast, Executive Report, Unify All Styles, Read Aloud, and clean URL-free PDF export directly to Confluence Cloud.',
+          },
+          meeting: {
+            bg: 'linear-gradient(135deg, #0c66e4 0%, #1d7afc 100%)',
+            eyebrow: 'MEETING NOTES',
+            title: 'Weekly Product & Engineering Sync',
+            sub: 'Cross-Functional Alignment • Agenda, Decisions & Assigned Actions',
+            k: [['May 14, 2026', 'MEETING DATE'], ['@Alex Rivera', 'FACILITATOR'], ['6 Attendees', 'PARTICIPANTS']],
+            body: 'Align on Q4 milestone readiness, resolve cross-team dependencies, and lock owners for next week’s launch checklist with full font & style freedom.',
+          },
+          prd: {
+            bg: 'linear-gradient(135deg, #1d3557 0%, #457b9d 100%)',
+            eyebrow: 'PRODUCT REQUIREMENTS DOCUMENT',
+            title: 'Enterprise Typography & Full-Page Templates',
+            sub: 'Epic: PROJ-124 • Product & Engineering Specification',
+            k: [['In Review', 'DOCUMENT STATUS'], ['Q4 2026', 'TARGET RELEASE'], ['@Product Lead', 'DOCUMENT OWNER']],
+            body: 'Confluence Cloud teams want familiar document templates with complete freedom over font family, exact pixel sizing, alignment, color, and clean executive PDF exports—without external servers.',
+          },
+          postmortem: {
+            bg: 'linear-gradient(135deg, #8e1f17 0%, #c9372c 100%)',
+            eyebrow: 'BLAMELESS INCIDENT POSTMORTEM',
+            title: 'INC-2026-042: Elevated EU API Latency',
+            sub: 'Root Cause Analysis • Timeline, Impact & Preventive Actions',
+            k: [['SEV-2', 'SEVERITY'], ['3 min', 'TIME TO DETECT'], ['42 min', 'TOTAL DURATION']],
+            body: 'Elevated API latency (>2.5s) affected ~12% of EU workspace requests with zero data loss. Root cause was an unbounded retry loop resolved via 1-click rollback.',
+          },
+          blank: {
+            bg: 'linear-gradient(135deg, #2c3e50 0%, #4a607a 100%)',
+            eyebrow: 'CUSTOM DOCUMENT',
+            title: 'Untitled Document (Style Yourself)',
+            sub: 'Click any line below to edit text, font, exact px size, alignment & color',
+            k: [['Metric 1', 'LABEL 1'], ['Metric 2', 'LABEL 2'], ['Status', 'LABEL 3']],
+            body: 'Start from a clean canvas with 100% freedom over layout, typography, lists, and tables.',
+          },
+        };
+        const p = presets[key] || presets.exec;
+        if (banner) banner.style.background = p.bg;
+        if (eyebrow) eyebrow.textContent = p.eyebrow;
+        if (title) title.textContent = p.title;
+        if (sub) sub.textContent = p.sub;
+        if (k1v) k1v.textContent = p.k[0][0];
+        if (k1l) k1l.textContent = p.k[0][1];
+        if (k2v) k2v.textContent = p.k[1][0];
+        if (k2l) k2l.textContent = p.k[1][1];
+        if (k3v) k3v.textContent = p.k[2][0];
+        if (k3l) k3l.textContent = p.k[2][1];
+        if (body) body.textContent = p.body;
+      }
+
+      function setPageMode(mode) {
+        const pub = mode === 'published';
+        document.body.classList.toggle('is-published', pub);
+        document.getElementById('btnEditMode').classList.toggle('active', !pub);
+        document.getElementById('btnPubMode').classList.toggle('active', pub);
+        document.querySelectorAll('.editable, .editable [contenteditable]').forEach((el) => {
+          if (el.tagName !== 'UL' && el.tagName !== 'OL') {
+            el.setAttribute('contenteditable', pub ? 'false' : 'true');
+          }
+          if (pub) el.classList.remove('selected');
+        });
+      }
+
+      function selectEl(el) {
+        if (document.body.classList.contains('is-published')) return;
+        if (selectedEl) selectedEl.classList.remove('selected');
+        selectedEl = el;
+        selectedEl.classList.add('selected');
+        const cs = window.getComputedStyle(el);
+        document.getElementById('sbLabel').textContent = 'Styling: ' + (el.dataset.label || 'Text');
+        document.getElementById('sbFont').disabled = false;
+        document.getElementById('sbSize').disabled = false;
+        document.getElementById('sbSize').value = Math.round(parseFloat(cs.fontSize) || 14);
+        updateAlignButtons(el.style.textAlign || 'left');
+      }
+
+      function setAlign(align) {
+        if (!selectedEl) return;
+        selectedEl.style.textAlign = align;
+        updateAlignButtons(align);
+      }
+
+      function updateAlignButtons(align) {
+        document.getElementById('sbAlignL').classList.toggle('active', align === 'left');
+        document.getElementById('sbAlignC').classList.toggle('active', align === 'center');
+        document.getElementById('sbAlignR').classList.toggle('active', align === 'right');
+      }
+
+      function applyStyle(prop, val) {
+        if (!selectedEl) return;
+        selectedEl.style[prop] = val;
+      }
+
+      function resetSelectedStyle() {
+        if (!selectedEl) return;
+        selectedEl.style.fontFamily = '';
+        selectedEl.style.fontSize = '';
+        selectedEl.style.color = '';
+        selectedEl.style.fontWeight = '';
+        selectedEl.style.fontStyle = '';
+        selectedEl.style.textDecoration = '';
+        selectedEl.style.textAlign = '';
+        updateAlignButtons('left');
+      }
+
+      function stepSelectedSize(delta) {
+        if (!selectedEl) return;
+        const input = document.getElementById('sbSize');
+        const next = Math.min(64, Math.max(9, (parseInt(input.value, 10) || 14) + delta));
+        input.value = next;
+        selectedEl.style.fontSize = next + 'px';
+      }
+
+      function toggleStyle(prop, onVal, offVal) {
+        if (!selectedEl) return;
+        const cur = selectedEl.style[prop];
+        selectedEl.style[prop] = cur === onVal ? offVal : onVal;
+      }
+
+      function addListItem(listEl) {
+        const li = document.createElement('li');
+        li.innerHTML = '<span contenteditable="true">New list item</span> <button class="del-btn edit-only" style="margin-left:6px;padding:0 5px;" onclick="this.parentElement.remove()">×</button>';
+        listEl.appendChild(li);
+      }
+
+      function addSectionItem(type) {
+        const host = document.getElementById('sectionBlocks');
+        const row = document.createElement('div');
+        row.className = 'sec-row';
+        if (type === 'heading') {
+          row.innerHTML = '<div class="editable" contenteditable="true" data-label="New Heading" onclick="selectEl(this)" style="font-size:18px;font-weight:700;">New Section Heading</div><button class="del-btn edit-only" onclick="this.parentElement.remove()">×</button>';
+        } else if (type === 'bullets') {
+          row.innerHTML = '<div style="flex:1;"><ul class="editable" data-label="New Bullet List" onclick="selectEl(this)" style="margin:0;padding-left:22px;list-style-type:disc;"><li><span contenteditable="true">New bullet point</span> <button class="del-btn edit-only" style="margin-left:6px;padding:0 5px;" onclick="this.parentElement.remove()">×</button></li><li><span contenteditable="true">Second item</span> <button class="del-btn edit-only" style="margin-left:6px;padding:0 5px;" onclick="this.parentElement.remove()">×</button></li></ul><button class="sb-btn edit-only" style="margin-top:6px;font-size:11px;padding:2px 8px;" onclick="addListItem(this.previousElementSibling)">+ Add item</button></div><button class="del-btn edit-only" onclick="this.parentElement.remove()">×</button>';
+        } else if (type === 'numbered') {
+          row.innerHTML = '<div style="flex:1;"><ol class="editable" data-label="New Numbered List" onclick="selectEl(this)" style="margin:0;padding-left:22px;list-style-type:decimal;"><li><span contenteditable="true">First step</span> <button class="del-btn edit-only" style="margin-left:6px;padding:0 5px;" onclick="this.parentElement.remove()">×</button></li><li><span contenteditable="true">Second step</span> <button class="del-btn edit-only" style="margin-left:6px;padding:0 5px;" onclick="this.parentElement.remove()">×</button></li></ol><button class="sb-btn edit-only" style="margin-top:6px;font-size:11px;padding:2px 8px;" onclick="addListItem(this.previousElementSibling)">+ Add item</button></div><button class="del-btn edit-only" onclick="this.parentElement.remove()">×</button>';
+        } else {
+          row.innerHTML = '<div class="editable" contenteditable="true" data-label="New Paragraph" onclick="selectEl(this)">Click to edit this new paragraph...</div><button class="del-btn edit-only" onclick="this.parentElement.remove()">×</button>';
+        }
+        host.appendChild(row);
+      }
+
+      function addDemoRow() {
+        const table = document.getElementById('demoTable');
+        const cols = table.querySelectorAll('thead th').length - 1;
+        const tr = document.createElement('tr');
+        for (let i = 0; i < cols; i++) {
+          const td = document.createElement('td');
+          td.innerHTML = '<div class="editable" contenteditable="true" data-label="New Cell" onclick="selectEl(this)">Edit cell...</div>';
+          tr.appendChild(td);
+        }
+        const delTd = document.createElement('td');
+        delTd.className = 'edit-only';
+        delTd.style.textAlign = 'center';
+        delTd.innerHTML = '<button class="del-btn" onclick="this.closest(\'tr\').remove()">×</button>';
+        tr.appendChild(delTd);
+        table.querySelector('tbody').appendChild(tr);
+      }
+
+      function addDemoCol() {
+        const table = document.getElementById('demoTable');
+        const hdrRow = table.querySelector('thead tr');
+        const th = document.createElement('th');
+        th.innerHTML = '<div class="editable" contenteditable="true" data-label="New Header" onclick="selectEl(this)">New Column</div>';
+        hdrRow.insertBefore(th, hdrRow.lastElementChild);
+        table.querySelectorAll('tbody tr').forEach((tr) => {
+          const td = document.createElement('td');
+          td.innerHTML = '<div class="editable" contenteditable="true" data-label="New Cell" onclick="selectEl(this)">—</div>';
+          tr.insertBefore(td, tr.lastElementChild);
+        });
+      }
+
+      function openReader() {
+        const content = document.getElementById('readerContent');
+        content.innerHTML = '';
+        ['.exec-card', '#demoSection', '.ds-table-wrap'].forEach((sel) => {
+          const clone = document.querySelector(sel).cloneNode(true);
+          clone.querySelectorAll('[contenteditable]').forEach((n) => n.removeAttribute('contenteditable'));
+          clone.querySelectorAll('.edit-only').forEach((n) => n.remove());
+          content.appendChild(clone);
+        });
+        document.getElementById('readerOverlay').classList.add('open');
+      }
+
+      function closeReader() {
+        window.speechSynthesis?.cancel();
+        document.getElementById('listenBtn').textContent = '🔊 Listen';
+        document.getElementById('readerOverlay').classList.remove('open');
+      }
+
+      function setReaderMode(mode) {
+        ['default', 'executive', 'friendly', 'focus', 'contrast'].forEach((m) => {
+          document.getElementById('rm-' + m).classList.toggle('active', m === mode);
+        });
+        const canvas = document.getElementById('readerCanvas');
+        const execHdr = document.getElementById('readerExecHeader');
+        canvas.classList.toggle('exec-mode', mode === 'executive');
+        canvas.classList.toggle('hc-mode', mode === 'contrast');
+        execHdr.style.display = mode === 'executive' ? 'block' : 'none';
+
+        if (mode === 'default') {
+          readerScale = 1;
+          canvas.style.background = '#ffffff';
+          canvas.style.color = '#172b4d';
+          canvas.style.fontFamily = '';
+          canvas.style.letterSpacing = '';
+          canvas.style.wordSpacing = '';
+          canvas.style.lineHeight = '1.55';
+        } else if (mode === 'executive') {
+          readerScale = 1;
+          canvas.style.background = '#ffffff';
+          canvas.style.color = '#172b4d';
+          canvas.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          canvas.style.letterSpacing = '0';
+          canvas.style.wordSpacing = 'normal';
+          canvas.style.lineHeight = '1.62';
+        } else if (mode === 'friendly') {
+          readerScale = 1.15;
+          canvas.style.background = '#fdf6e3';
+          canvas.style.color = '#2b261e';
+          canvas.style.fontFamily = 'Verdana, Tahoma, sans-serif';
+          canvas.style.letterSpacing = '0.05em';
+          canvas.style.wordSpacing = '0.16em';
+          canvas.style.lineHeight = '1.85';
+        } else if (mode === 'focus') {
+          readerScale = 1.08;
+          canvas.style.background = '#edf5fc';
+          canvas.style.color = '#16283d';
+          canvas.style.fontFamily = '';
+          canvas.style.letterSpacing = '0';
+          canvas.style.wordSpacing = 'normal';
+          canvas.style.lineHeight = '1.7';
+        } else if (mode === 'contrast') {
+          readerScale = 1.15;
+          canvas.style.background = '#000000';
+          canvas.style.color = '#ffffff';
+          canvas.style.fontFamily = '-apple-system, BlinkMacSystemFont, sans-serif';
+          canvas.style.letterSpacing = '0.01em';
+          canvas.style.wordSpacing = 'normal';
+          canvas.style.lineHeight = '1.65';
+        }
+        applyReaderScale();
+      }
+
+      function toggleUnify() {
+        const canvas = document.getElementById('readerCanvas');
+        const btn = document.getElementById('unifyBtn');
+        const on = canvas.classList.toggle('unified-mode');
+        btn.classList.toggle('active', on);
+        btn.textContent = on ? '✓ Unified Style' : 'Unify All Styles';
+      }
+
+      function stepReaderScale(delta) {
+        readerScale = Math.min(1.5, Math.max(0.85, Math.round((readerScale + delta) * 100) / 100));
+        applyReaderScale();
+      }
+
+      function applyReaderScale() {
+        document.getElementById('readerPct').textContent = Math.round(readerScale * 100) + '%';
+        document.getElementById('readerContent').style.fontSize = Math.round(14 * readerScale) + 'px';
+        document.querySelectorAll('#readerContent td, #readerContent th').forEach((c) => {
+          c.style.fontSize = Math.round(12.5 * readerScale) + 'px';
+        });
+      }
+
+      function setReaderTint(bg, fg, isHC, btn) {
+        document.querySelectorAll('.tint-dot').forEach((d) => d.classList.remove('active'));
+        btn.classList.add('active');
+        const canvas = document.getElementById('readerCanvas');
+        canvas.classList.toggle('hc-mode', isHC);
+        canvas.style.background = bg;
+        canvas.style.color = fg;
+      }
+
+      function toggleListen() {
+        const btn = document.getElementById('listenBtn');
+        if (window.speechSynthesis.speaking) {
+          window.speechSynthesis.cancel();
+          btn.textContent = '🔊 Listen';
+          return;
+        }
+        const text = document.getElementById('readerCanvas').innerText;
+        const u = new SpeechSynthesisUtterance(text);
+        u.rate = 0.95;
+        u.onend = () => (btn.textContent = '🔊 Listen');
+        btn.textContent = '■ Stop';
+        window.speechSynthesis.speak(u);
+      }
+
+      function applyAdminPreset(type, btn) {
+        btn.parentElement.querySelectorAll('.sb-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const h1 = document.getElementById('admH1');
+        const p = document.getElementById('admP');
+        const c = document.getElementById('admCallout');
+        if (type === 'corporate') {
+          h1.style.fontFamily = 'sans-serif';
+          c.style.borderLeftColor = '#0c66e4';
+          p.style.fontSize = '14px';
+        } else if (type === 'technical') {
+          h1.style.fontFamily = 'Menlo, monospace';
+          c.style.borderLeftColor = '#006644';
+          p.style.fontSize = '13px';
+        } else if (type === 'editorial') {
+          h1.style.fontFamily = 'Georgia, serif';
+          c.style.borderLeftColor = '#5e4db2';
+          p.style.fontSize = '15px';
+        } else if (type === 'executive') {
+          h1.style.fontFamily = 'Georgia, serif';
+          c.style.borderLeftColor = '#0f2a4a';
+          p.style.fontSize = '14px';
+        }
+      }
+
+      function updateAdminPreview(field, val) {
+        if (field === 'body') {
+          document.getElementById('admBodyVal').textContent = val + 'px';
+          document.getElementById('admP').style.fontSize = val + 'px';
+        } else if (field === 'lh') {
+          document.getElementById('admLhVal').textContent = val;
+          document.getElementById('admP').style.lineHeight = val;
+        } else if (field === 'accent') {
+          document.getElementById('admCallout').style.borderLeftColor = val;
+        }
+      }
+
+      function toggleAdminDark() {
+        isDarkAdmin = !isDarkAdmin;
+        const box = document.getElementById('adminPreview');
+        const callout = document.getElementById('admCallout');
+        box.style.background = isDarkAdmin ? '#1d2125' : '#ffffff';
+        box.style.color = isDarkAdmin ? '#dee4ea' : '#172b4d';
+        callout.style.background = isDarkAdmin ? '#22272b' : '#f1f5fb';
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DocuScale for Confluence — Typography, Templates &amp; Accessible Reading</title>
+    <style>
+      :root {
+        --navy: #0f2a4a;
+        --brand: #0c66e4;
+        --text: #172b4d;
+        --muted: #5e6c84;
+        --border: #dcdfe4;
+        --bg: #f7f8f9;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.6;
+      }
+
+      header {
+        background: linear-gradient(135deg, #0f2a4a 0%, #1d4e89 100%);
+        color: #ffffff;
+        padding: 56px 24px 64px;
+        text-align: center;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: rgba(87, 217, 163, 0.2);
+        border: 1px solid rgba(121, 242, 192, 0.4);
+        color: #79f2c0;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+
+      header h1 {
+        margin: 0 auto 12px;
+        max-width: 760px;
+        font-size: clamp(28px, 4vw, 42px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+      }
+
+      header p {
+        margin: 0 auto 26px;
+        max-width: 680px;
+        font-size: 16.5px;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: 8px;
+        font-size: 14.5px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform 0.12s ease, opacity 0.12s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        background: #ffffff;
+        color: var(--navy);
+        box-shadow: 0 6px 20px rgba(9, 30, 66, 0.25);
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.14);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.32);
+      }
+
+      main {
+        max-width: 1020px;
+        margin: -34px auto 56px;
+        padding: 0 20px;
+      }
+
+      .video-card {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+        box-shadow: 0 12px 32px rgba(9, 30, 66, 0.1);
+        margin-bottom: 30px;
+      }
+
+      .video-card video {
+        width: 100%;
+        border-radius: 9px;
+        display: block;
+        background: #0f2a4a;
+      }
+
+      .section-title {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--navy);
+        margin: 0 0 14px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+        margin-bottom: 32px;
+      }
+
+      .card {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--brand);
+        border-radius: 10px;
+        padding: 18px 20px;
+        box-shadow: 0 2px 6px rgba(9, 30, 66, 0.04);
+      }
+
+      .card h3 {
+        margin: 0 0 6px;
+        font-size: 15.5px;
+        color: var(--navy);
+      }
+
+      .card p {
+        margin: 0;
+        font-size: 13.8px;
+        color: var(--muted);
+      }
+
+      .docs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+        margin-bottom: 32px;
+      }
+
+      .doc-link {
+        display: block;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px 18px;
+        text-decoration: none;
+        color: var(--text);
+        transition: border-color 0.12s ease, box-shadow 0.12s ease;
+      }
+
+      .doc-link:hover {
+        border-color: var(--brand);
+        box-shadow: 0 4px 12px rgba(12, 102, 228, 0.1);
+      }
+
+      .doc-link strong {
+        display: block;
+        font-size: 14.5px;
+        color: var(--brand);
+        margin-bottom: 4px;
+      }
+
+      .doc-link span {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      footer {
+        text-align: center;
+        padding: 24px 20px 40px;
+        font-size: 13px;
+        color: var(--muted);
+        border-top: 1px solid var(--border);
+      }
+
+      footer a {
+        color: var(--brand);
+        text-decoration: none;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="eyebrow">100% Runs on Atlassian • Confluence Cloud</div>
+      <h1>DocuScale for Confluence</h1>
+      <p>
+        Enterprise typography controls, full-page Confluence templates with colored headers &amp; embedded tables, compact data tables, and personal Full-Page Reader Mode with URL-free PDF export.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="./demo.html">Launch Interactive Demo →</a>
+        <a class="btn btn-secondary" href="./DocuScale-Marketplace-Overview.pdf" target="_blank" rel="noopener">
+          Product Overview (PDF)
+        </a>
+        <a class="btn btn-secondary" href="./DocuScale-Guide-and-Wiki.pdf" target="_blank" rel="noopener">
+          Quick Start &amp; Wiki (PDF)
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <div class="video-card">
+        <video controls playsinline preload="metadata">
+          <source src="./DocuScale-Demo-Video.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video.
+        </video>
+      </div>
+
+      <h2 class="section-title">Key Capabilities</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Full-Page Templates or Start Blank</h3>
+          <p>
+            Choose 10 full-page Confluence &amp; executive templates (Executive Report, Meeting Notes, PRD, Project Plan, DACI, Postmortem, OKRs, SOP) with colored banners, KPI strips &amp; embedded tables — or start blank and style everything yourself.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Exact Typography &amp; Compact Tables</h3>
+          <p>
+            Click any heading, paragraph, bullet/numbered list, KPI tile, or table cell to customize exact px font size, font family, bold/italic/underline, alignment, and color with zero hover jitter.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Full-Page Reader &amp; Clean PDF Export</h3>
+          <p>
+            Every reader can switch to Friendly, Focus, High Contrast, or Executive Report mode, scale text (85%–150%), Unify All Styles, listen with local Read Aloud, and Save as PDF without browser URL footers.
+          </p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Documentation &amp; Trust</h2>
+      <div class="docs-grid">
+        <a class="doc-link" href="./demo.html">
+          <strong>Interactive Product Demo</strong>
+          <span>Try editing, templates, Reader Mode &amp; Admin Styles in your browser</span>
+        </a>
+        <a class="doc-link" href="./DocuScale-Marketplace-Overview.pdf" target="_blank" rel="noopener">
+          <strong>Product Overview &amp; Releases (PDF)</strong>
+          <span>Executive summary, version history &amp; security architecture</span>
+        </a>
+        <a class="doc-link" href="./DocuScale-Guide-and-Wiki.pdf" target="_blank" rel="noopener">
+          <strong>Quick Start Guide &amp; Wiki (PDF)</strong>
+          <span>Complete guide for Confluence Admins, Authors &amp; Readers</span>
+        </a>
+        <a class="doc-link" href="./privacy.html">
+          <strong>Privacy Policy &amp; Security</strong>
+          <span>100% Runs on Atlassian • Zero external servers or data egress</span>
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      <strong>DocuScale for Confluence</strong> &nbsp;•&nbsp; Built 100% on Atlassian Forge &nbsp;•&nbsp;
+      <a href="./privacy.html">Privacy Policy</a> &nbsp;•&nbsp;
+      Support: <a href="mailto:docuscale.support@gmail.com">docuscale.support@gmail.com</a>
+    </footer>
+  </body>
+</html>
